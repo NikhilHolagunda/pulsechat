@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: pulsechat-api
+    env: docker
+    rootDir: backend
+    numInstances: 1   # WebSocket sticky-session: keep at 1 on free plan
+    envVars:
+      - key: CORS_ORIGINS
+        value: https://pulsechat-nikhil.vercel.app
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pulsechat-db
+          property: connectionString
+      - key: DB_USER
+        fromDatabase:
+          name: pulsechat-db
+          property: user
+      - key: DB_PASS
+        fromDatabase:
+          name: pulsechat-db
+          property: password
+
+databases:
+  - name: pulsechat-db
+    plan: free

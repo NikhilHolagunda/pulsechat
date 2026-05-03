@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.local
+target/
+*.class
+.idea/
+*.iml
+.DS_Store
+*.log
