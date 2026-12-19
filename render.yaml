@@ -7,10 +7,20 @@ services:
     envVars:
       - key: CORS_ORIGINS
         value: https://pulsechat-nikhil.vercel.app
-      - key: DATABASE_URL
+      # Spring needs a jdbc: URL, but Render's connectionString is postgres://...
+      # so the app builds the URL from these three parts instead.
+      - key: DB_HOST
         fromDatabase:
           name: pulsechat-db
-          property: connectionString
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: pulsechat-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: pulsechat-db
+          property: database
       - key: DB_USER
         fromDatabase:
           name: pulsechat-db

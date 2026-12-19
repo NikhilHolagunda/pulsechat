@@ -3,7 +3,9 @@ server:
 
 spring:
   datasource:
-    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/pulsechat}
+    # Local default, or built from DB_HOST/DB_PORT/DB_NAME (Render gives these separately).
+    # DATABASE_URL, if set, must be a jdbc: URL.
+    url: ${DATABASE_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:pulsechat}}
     username: ${DB_USER:postgres}
     password: ${DB_PASS:postgres}
   jpa:
