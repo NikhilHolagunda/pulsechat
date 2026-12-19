@@ -139,4 +139,5 @@ npm run dev                             # http://localhost:5173
 ## 6. Deployment notes
 
 - Render free tier supports WebSockets but not sticky sessions across instances; keep instance count = 1, or use a real STOMP broker (RabbitMQ/Redis) for horizontal scaling.
+- Database: `render.yaml` gives the app `DB_HOST`, `DB_PORT` and `DB_NAME`, and it builds the `jdbc:` URL from them. Don't paste Render's `postgres://` connection string into `DATABASE_URL`; Spring needs one that starts with `jdbc:`.
 - Vercel does not support WebSockets — only the frontend is hosted there. The frontend points to the Render WS URL.
