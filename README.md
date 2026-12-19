@@ -8,6 +8,24 @@ Real-time chat rooms over WebSocket / STOMP, with messages persisted to PostgreS
 - Frontend: `https://pulsechat-nikhil.vercel.app`
 - API + WS: `https://pulsechat-api.onrender.com`
 
+## Start here (Windows, one click)
+
+1. Install and open [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+2. Double-click **`Start PulseChat.bat`**. The first start takes a few minutes.
+3. Your browser opens http://localhost:5173. Pick a name and a room. Open a second browser window to
+   chat with yourself in real time.
+4. When you are done, double-click **`Stop PulseChat.bat`**. Your messages are kept.
+
+## Tests
+
+Every push and pull request runs the backend tests and the frontend build on GitHub Actions. The
+backend tests start a real PostgreSQL in Docker (Testcontainers), send messages over STOMP/SockJS and
+read the history over REST. To run them yourself (Docker must be running):
+
+```bash
+cd backend && mvn verify
+```
+
 ---
 
 ## 1. Requirements analysis
@@ -107,7 +125,7 @@ psql pulsechat -f database/schema.sql
 # 2. Backend
 cd backend
 export DATABASE_URL=jdbc:postgresql://localhost:5432/pulsechat DB_USER=postgres DB_PASS=postgres
-./mvnw spring-boot:run                 # http://localhost:8080
+mvn spring-boot:run                    # http://localhost:8080
 
 # 3. Frontend
 cd ../frontend

@@ -9,6 +9,6 @@ import org.springframework.data.repository.query.Param;
 import java.util.List;
 
 public interface MessageRepository extends JpaRepository<Message, Long> {
-    @Query("SELECT m FROM Message m WHERE m.room = :room ORDER BY m.createdAt DESC")
+    @Query("SELECT m FROM Message m WHERE m.room = :room ORDER BY m.createdAt DESC, m.id DESC")
     List<Message> findRecent(@Param("room") String room, Pageable pageable);
 }

@@ -18,8 +18,13 @@ public class Message {
     @Column(nullable = false, columnDefinition = "text")
     private String content;
 
-    @Column(name = "created_at", insertable = false, updatable = false)
+    @Column(name = "created_at", nullable = false, updatable = false)
     private OffsetDateTime createdAt;
+
+    @PrePersist
+    void onCreate() {
+        if (createdAt == null) createdAt = OffsetDateTime.now();
+    }
 
     public Long getId() { return id; }
     public String getRoom() { return room; }
